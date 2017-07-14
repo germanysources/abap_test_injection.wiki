@@ -11,41 +11,41 @@ In ABAP Release 750 there exists the commands [test-seam](https://blogs.sap.com/
 We want to replace the return sy-subrc of an authority-check.
 Instead of test-seam we write in the productive code.
 
-' function sample_booking.
-  data subrc type syst-subrc.
-  if ztest_injection=>injection_is_activ( \'test_authority_check\' ) = abap_true.
-\* this is the injection. It runs only at the test case.
-  subrc = 4.
-  else.
-\* this is the original code which runs normally 
-  authority-check '\S_CTS_ADMFCT\' id '\CTS_ADMFCT\' field '\TABL\'.
-  subrc = sy-subrc.
-  endif.
-\* continue
-endfunction.'
+    function sample_booking.
+      data subrc type syst-subrc.
+        if ztest_injection=>injection_is_activ( 'test_authority_check' ) =  abap_true.
+          * this is the injection. It runs only at the test case.
+          subrc = 4.
+        else.
+          * this is the original code which runs normally 
+          authority-check 'S_CTS_ADMFCT' id 'CTS_ADMFCT' field 'TABL'.
+          subrc = sy-subrc.
+        endif.
+        * continue
+    endfunction.
 
 Instead of test-injection we switch the injection activ.
 This we do in our test-class.
 
-'class test_authority for testing.
+    class test_authority for testing.
 
-  private section.
-  methods authority_check.
+    private section.
+      methods authority_check.
 
-endclass.
+    endclass.
 
-class test_authority implementation.
+    class test_authority implementation.
 
-  method authority_check.
+    method authority_check.
 
-    create object ztest_injection=>self.
-    ztest_injection=>self->injection_set_activ( 'test_authority_check' ).
-    call function 'SAMPLE_BOOKING'.
-    \* to your tests 
-    ztest_injection=>self->injection_set_inactiv( 'test_authority_check' ).
-  endmethod.
+      create object ztest_injection=>self.
+      ztest_injection=>self->injection_set_activ( 'test_authority_check' ).
+      call function 'SAMPLE_BOOKING'.
+      * to your tests 
+      ztest_injection=>self->injection_set_inactiv( 'test_authority_check' ).
+    endmethod.
 
-endclass.'
+    endclass.
 
 It's important to switch the test injection off. Every test injection can be only set activ one time and it must be set inactic after.
 
