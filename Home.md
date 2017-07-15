@@ -21,16 +21,16 @@ Instead of test-seam we write in the productive code.
           authority-check 'S_CTS_ADMFCT' id 'CTS_ADMFCT' field 'TABL'.
           subrc = sy-subrc.
         endif.
-        * continue
+        * to the booking
     endfunction.
 
 Instead of test-injection we switch the injection activ.
 This we do in our test-class.
 
-    class test_authority for testing.
+    class test_authority for testing duration short risk level harmless.
 
     private section.
-      methods authority_check.
+      methods authority_check for testing.
 
     endclass.
 
@@ -47,9 +47,9 @@ This we do in our test-class.
 
     endclass.
 
-It's important to switch the test injection off. Every test injection can be only set activ one time and it must be set inactic after.
+It's important to switch the test injection off (set inactive). Every test injection can be only set activ one time and it must be set inactive afterwards. If you don't switch off and set the injection activ again, you get the runtime error assertion_failed.
 
-If you run the method ' injection_set_activ' outside of a test case you get the exception cx_program_not_found.
+If you run the method ' injection_set_activ' outside of a test class you get the exception cx_program_not_found. The class ztest_injection should only used in abap unit tests with class ... definition for testing. Outside of ABAP OO you can't use it.
 
 # Install
 
